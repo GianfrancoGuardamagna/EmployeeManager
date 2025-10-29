@@ -22,11 +22,11 @@ public class EmployeeManagerController {
 	@Autowired
 	private EmployeeService employeeService;
 
-	@GetMapping("/hello")
-	@Operation(summary = "Health check endpoint", description = "Simple endpoint to verify the API is running")
-	@ApiResponse(responseCode = "200", description = "API is running successfully")
-	public String hello() {
-		return "¡Hola desde Spring Boot!";
+	@GetMapping("/")
+	@Operation(summary = "Redirect to Swagger UI", description = "Redirects the user to the Swagger UI documentation page")
+	@ApiResponse(responseCode = "302", description = "Redirect to Swagger UI")
+	public ResponseEntity<Void> redirectToSwagger() {
+		return ResponseEntity.status(302).header("Location", "/swagger-ui.html").build();
 	}
 
 	@PostMapping("/setEmployee")
